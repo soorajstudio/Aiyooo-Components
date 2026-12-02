@@ -153,23 +153,12 @@ export function Globe3DImageGallery({
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
       className={cn(
-        'relative flex w-full select-none items-center justify-center overflow-hidden rounded-2xl border border-zinc-800 bg-[#0a0a0b] cursor-grab active:cursor-grabbing',
-        compact ? 'h-64' : 'h-96',
+        'relative flex w-full select-none items-center justify-center cursor-grab active:cursor-grabbing',
+        compact ? 'h-56' : 'h-[360px]',
         className
       )}
       style={{ perspective: '1000px' }}
     >
-      {/* Clinical Grid Overlay */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)',
-          backgroundSize: '36px 36px',
-        }}
-      />
-
       {/* Ambient Network Lines */}
       <svg
         aria-hidden="true"

@@ -1242,24 +1242,21 @@ export function ProHighlight() {
     featured: true,
     dependencies: ['motion', 'lucide-react', 'clsx', 'tailwind-merge'],
     installCommand: 'npm install motion lucide-react clsx tailwind-merge',
-    usageExample: `<OrbitalCarouselGallery autoplay speed={800} showText />`,
-    sourceCode: `export function OrbitalCarouselGallery({ autoplay = true, speed = 800, showText = true }) {
+    usageExample: `<OrbitalCarouselGallery autoplay speed={5} />`,
+    sourceCode: `export function OrbitalCarouselGallery({ autoplay = true, speed = 5 }) {
   return <div>Orbital Carousel Gallery</div>;
 }`,
     props: [
       { name: 'autoplay', type: 'boolean', defaultValue: 'true', description: 'Automatically advance slides on an interval.' },
-      { name: 'speed', type: 'number', defaultValue: '800', description: 'Rotation transition duration in milliseconds.' },
-      { name: 'showText', type: 'boolean', defaultValue: 'true', description: 'Display slide title, description, and prev/next controls.' },
+      { name: 'speed', type: 'number', defaultValue: '5', description: 'Rotation speed scale from 1 (slow) to 10 (fast).' },
     ],
     defaultPlaygroundProps: {
       autoplay: true,
-      speed: 800,
-      showText: true,
+      speed: 5,
     },
     controls: [
-      { key: 'speed', label: 'Rotation Speed (ms)', type: 'number', min: 300, max: 1500, step: 100 },
+      { key: 'speed', label: 'Rotation Speed', type: 'number', min: 1, max: 10, step: 1 },
       { key: 'autoplay', label: 'Autoplay', type: 'boolean' },
-      { key: 'showText', label: 'Show Story Text', type: 'boolean' },
     ],
   },
   {

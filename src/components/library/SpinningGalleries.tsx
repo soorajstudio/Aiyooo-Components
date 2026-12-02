@@ -33,15 +33,13 @@ const ORBIT_SLIDES = [
 export interface OrbitalCarouselGalleryProps {
   autoplay?: boolean;
   speed?: number;
-  showText?: boolean;
   compact?: boolean;
   className?: string;
 }
 
 export function OrbitalCarouselGallery({
   autoplay = true,
-  speed = 800,
-  showText = true,
+  speed = 5,
   compact = false,
   className,
 }: OrbitalCarouselGalleryProps) {
@@ -52,6 +50,9 @@ export function OrbitalCarouselGallery({
 
   const count = ORBIT_SLIDES.length;
   const step = -360 / count;
+  const clampedSpeed = Math.max(1, Math.min(10, speed));
+  const transitionMs = Math.max(250, 1250 - clampedSpeed * 95);
+  const autoplayMs = Math.max(900, 4800 - clampedSpeed * 380);
 
   const goToSlide = (nextRaw: number) => {
     const next = ((nextRaw % count) + count) % count;
@@ -71,11 +72,11 @@ export function OrbitalCarouselGallery({
 
   useEffect(() => {
     if (!autoplay || paused || prefersReduced) return;
-    const id = window.setInterval(() => {
+    const id = window.setTimeout(() => {
       goToSlide(activeIndex + 1);
-    }, 3500);
-    return () => window.clearInterval(id);
-  });
+    }, autoplayMs);
+    return () => window.clearTimeout(id);
+  }, [autoplay, paused, prefersReduced, activeIndex, autoplayMs]);
 
   const current = ORBIT_SLIDES[activeIndex];
   const orbitSize = compact ? 170 : 250;
@@ -124,7 +125,7 @@ export function OrbitalCarouselGallery({
               transform: `rotate(${angle}deg)`,
               transition: prefersReduced
                 ? 'none'
-                : `transform ${speed}ms cubic-bezier(0.22, 1, 0.36, 1)`,
+                : `transform ${transitionMs}ms cubic-bezier(0.22, 1, 0.36, 1)`,
             }}
             className="relative"
           >
@@ -148,7 +149,7 @@ export function OrbitalCarouselGallery({
                     transform: `rotate(${deg}deg) translate(${orbitRadius}px) rotate(${-deg - angle}deg)`,
                     transition: prefersReduced
                       ? 'none'
-                      : `transform ${speed}ms cubic-bezier(0.22, 1, 0.36, 1), width 350ms ease, height 350ms ease, margin 350ms ease`,
+                      : `transform ${transitionMs}ms cubic-bezier(0.22, 1, 0.36, 1), width 350ms ease, height 350ms ease, margin 350ms ease`,
                   }}
                   className={cn(
                     'absolute overflow-hidden rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500',
@@ -172,7 +173,7 @@ export function OrbitalCarouselGallery({
       </div>
 
       {/* Active Slide Info */}
-      {showText && !compact && (
+      {!compact && (
         <div className="max-w-sm flex-1 text-center md:text-left">
           <AnimatePresence mode="wait">
             <motion.div

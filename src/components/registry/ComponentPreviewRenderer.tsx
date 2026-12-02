@@ -493,12 +493,7 @@ export function ComponentPreviewRenderer({
               ? Boolean(propsOverride.autoplay)
               : true
           }
-          speed={Number(propsOverride.speed ?? 800)}
-          showText={
-            propsOverride.showText !== undefined
-              ? Boolean(propsOverride.showText)
-              : true
-          }
+          speed={Number(propsOverride.speed ?? 5)}
           compact={compact}
         />
       );

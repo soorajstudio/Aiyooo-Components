@@ -44,6 +44,10 @@ import {
   Spatial3DWebsiteStage,
 } from '../library/ExtendedShowcase';
 import { Globe3DImageGallery } from '../library/Globe3DImageGallery';
+import {
+  OrbitalCarouselGallery,
+  Ring3DCardCarousel,
+} from '../library/SpinningGalleries';
 
 interface ComponentPreviewRendererProps {
   slug: string;
@@ -477,6 +481,39 @@ export function ComponentPreviewRenderer({
               ? Boolean(propsOverride.autoRotate)
               : true
           }
+          compact={compact}
+        />
+      );
+
+    case 'orbital-carousel-gallery':
+      return (
+        <OrbitalCarouselGallery
+          autoplay={
+            propsOverride.autoplay !== undefined
+              ? Boolean(propsOverride.autoplay)
+              : true
+          }
+          speed={Number(propsOverride.speed ?? 800)}
+          showText={
+            propsOverride.showText !== undefined
+              ? Boolean(propsOverride.showText)
+              : true
+          }
+          compact={compact}
+        />
+      );
+
+    case '3d-ring-card-carousel':
+      return (
+        <Ring3DCardCarousel
+          autoRotate={
+            propsOverride.autoRotate !== undefined
+              ? Boolean(propsOverride.autoRotate)
+              : true
+          }
+          speed={Number(propsOverride.speed ?? 18)}
+          radius={Number(propsOverride.radius ?? 240)}
+          tiltX={Number(propsOverride.tiltX ?? 14)}
           compact={compact}
         />
       );

@@ -1232,4 +1232,67 @@ export function ProHighlight() {
       { key: 'autoRotate', label: 'Auto Rotate', type: 'boolean' },
     ],
   },
+  {
+    slug: 'orbital-carousel-gallery',
+    name: 'Orbital Carousel Gallery',
+    category: 'Image Gallery',
+    summary: 'Circular 4-node orbital image ring with synchronized editorial slides and shortest-path rotation.',
+    description:
+      'Positions gallery thumbnails along a circular orbit that rotates smoothly to the shortest angle when switching slides or clicking orbital nodes.',
+    featured: true,
+    dependencies: ['motion', 'lucide-react', 'clsx', 'tailwind-merge'],
+    installCommand: 'npm install motion lucide-react clsx tailwind-merge',
+    usageExample: `<OrbitalCarouselGallery autoplay speed={800} showText />`,
+    sourceCode: `export function OrbitalCarouselGallery({ autoplay = true, speed = 800, showText = true }) {
+  return <div>Orbital Carousel Gallery</div>;
+}`,
+    props: [
+      { name: 'autoplay', type: 'boolean', defaultValue: 'true', description: 'Automatically advance slides on an interval.' },
+      { name: 'speed', type: 'number', defaultValue: '800', description: 'Rotation transition duration in milliseconds.' },
+      { name: 'showText', type: 'boolean', defaultValue: 'true', description: 'Display slide title, description, and prev/next controls.' },
+    ],
+    defaultPlaygroundProps: {
+      autoplay: true,
+      speed: 800,
+      showText: true,
+    },
+    controls: [
+      { key: 'speed', label: 'Rotation Speed (ms)', type: 'number', min: 300, max: 1500, step: 100 },
+      { key: 'autoplay', label: 'Autoplay', type: 'boolean' },
+      { key: 'showText', label: 'Show Story Text', type: 'boolean' },
+    ],
+  },
+  {
+    slug: '3d-ring-card-carousel',
+    name: '3D Ring Card Carousel',
+    category: 'Image Gallery',
+    summary: '360° cylindrical 3D card ring with starfield backdrop, tilt, and interactive drag-to-spin.',
+    description:
+      'Arranges 8 cards in a tilted 3D cylinder using rotateY and translateZ transforms with continuous rotation and pointer drag control.',
+    featured: true,
+    dependencies: ['motion', 'clsx', 'tailwind-merge'],
+    installCommand: 'npm install motion clsx tailwind-merge',
+    usageExample: `<Ring3DCardCarousel autoRotate speed={18} radius={240} tiltX={14} />`,
+    sourceCode: `export function Ring3DCardCarousel({ autoRotate = true, speed = 18, radius = 240, tiltX = 14 }) {
+  return <div style={{ perspective: '2200px' }}>3D Ring Card Carousel</div>;
+}`,
+    props: [
+      { name: 'autoRotate', type: 'boolean', defaultValue: 'true', description: 'Continuously spin the 3D card ring.' },
+      { name: 'speed', type: 'number', defaultValue: '18', description: 'Angular velocity in degrees per second.' },
+      { name: 'radius', type: 'number', defaultValue: '240', description: 'Cylinder Z-radius in pixels.' },
+      { name: 'tiltX', type: 'number', defaultValue: '14', description: 'Vertical X-axis tilt in degrees.' },
+    ],
+    defaultPlaygroundProps: {
+      autoRotate: true,
+      speed: 18,
+      radius: 240,
+      tiltX: 14,
+    },
+    controls: [
+      { key: 'speed', label: 'Spin Speed', type: 'number', min: 5, max: 60, step: 1 },
+      { key: 'radius', label: 'Ring Radius', type: 'number', min: 160, max: 320, step: 10 },
+      { key: 'tiltX', label: 'Tilt Angle (°)', type: 'number', min: -25, max: 35, step: 1 },
+      { key: 'autoRotate', label: 'Auto Rotate', type: 'boolean' },
+    ],
+  },
 ];

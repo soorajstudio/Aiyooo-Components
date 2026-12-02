@@ -1,0 +1,6 @@
+{
+  "name": "AIYOOO Components",
+  "description": "Build Beyond Ordinary UI. A curated library of reusable, animated React components, interactive effects, and website sections.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -464,7 +464,14 @@ export function ComponentPreviewRenderer({
       return (
         <Globe3DImageGallery
           radius={Number(propsOverride.radius ?? 165)}
-          cardCount={Number(propsOverride.cardCount ?? 20)}
+          cardCount={Number(propsOverride.cardCount ?? 24)}
+          grayscaleOverlay={Number(propsOverride.grayscaleOverlay ?? 80)}
+          fadeBrightness={Number(propsOverride.fadeBrightness ?? 0.6)}
+          rotateOnScroll={
+            propsOverride.rotateOnScroll !== undefined
+              ? Boolean(propsOverride.rotateOnScroll)
+              : true
+          }
           autoRotate={
             propsOverride.autoRotate !== undefined
               ? Boolean(propsOverride.autoRotate)

@@ -3,17 +3,27 @@ import { useReducedMotion } from 'motion/react';
 import { cn } from '../../utils/cn';
 
 const DEFAULT_IMAGES = [
-  'https://cdn.shopify.com/s/files/1/0185/5999/1872/files/xtra-group6.jpg?v=1764351424',
-  'https://cdn.shopify.com/s/files/1/0185/5999/1872/files/dp-pack2.jpg?v=1764343183',
-  'https://cdn.shopify.com/s/files/1/0185/5999/1872/files/cc-dp.jpg?v=1764280792',
-  'https://cdn.shopify.com/s/files/1/0185/5999/1872/files/cc-serum.jpg?v=1764279474',
-  'https://cdn.shopify.com/s/files/1/0185/5999/1872/files/cc-col-square.webp?v=1762416360',
-  'https://cdn.shopify.com/s/files/1/0185/5999/1872/files/dp-bag-square-01-01.webp?v=1757416671',
-  'https://cdn.shopify.com/s/files/1/0185/5999/1872/files/dermd-products.png?v=1753033534',
-  'https://cdn.shopify.com/s/files/1/0185/5999/1872/files/candle-square-05-01.webp?v=1750833640',
-  'https://cdn.shopify.com/s/files/1/0185/5999/1872/files/cps-square-01-01.webp?v=1748419375',
-  'https://cdn.shopify.com/s/files/1/0185/5999/1872/files/exf-square-02.jpg?v=1750856965',
-  'https://cdn.shopify.com/s/files/1/0185/5999/1872/files/fes-square-02.webp?v=1748941779',
+  'https://upload.wikimedia.org/wikipedia/en/0/0d/Avengers_Endgame_poster.jpg',
+  'https://upload.wikimedia.org/wikipedia/en/4/4d/Avengers_Infinity_War_poster.jpg',
+  'https://upload.wikimedia.org/wikipedia/en/b/b4/Spider-Man-_Across_the_Spider-Verse_poster.jpg',
+  'https://upload.wikimedia.org/wikipedia/en/f/fa/Spider-Man_Into_the_Spider-Verse_poster.png',
+  'https://upload.wikimedia.org/wikipedia/en/3/37/Logan_2017_poster.jpg',
+  'https://upload.wikimedia.org/wikipedia/en/0/00/Spider-Man_No_Way_Home_poster.jpg',
+  'https://upload.wikimedia.org/wikipedia/en/0/02/Iron_Man_%282008_film%29_poster.jpg',
+  'https://upload.wikimedia.org/wikipedia/en/9/9e/Captain_America_The_Winter_Soldier_poster.jpg',
+  'https://upload.wikimedia.org/wikipedia/en/3/33/Guardians_of_the_Galaxy_%28film%29_poster.jpg',
+  'https://upload.wikimedia.org/wikipedia/en/8/8a/The_Avengers_%282012_film%29_poster.jpg',
+  'https://upload.wikimedia.org/wikipedia/en/7/7d/Thor_Ragnarok_poster.jpg',
+  'https://upload.wikimedia.org/wikipedia/en/0/0c/X-Men_Days_of_Future_Past_poster.jpg',
+  'https://upload.wikimedia.org/wikipedia/en/d/d6/Black_Panther_%28film%29_poster.jpg',
+  'https://upload.wikimedia.org/wikipedia/en/5/53/Captain_America_Civil_War_poster.jpg',
+  'https://upload.wikimedia.org/wikipedia/en/4/4c/Deadpool_%26_Wolverine_poster.jpg',
+  'https://upload.wikimedia.org/wikipedia/en/7/74/Guardians_of_the_Galaxy_Vol._3_poster.jpg',
+  'https://upload.wikimedia.org/wikipedia/en/a/a1/Doctor_Strange_%282016_film%29_poster.jpg',
+  'https://upload.wikimedia.org/wikipedia/en/7/74/Shang-Chi_and_the_Legend_of_the_Ten_Rings_poster.jpeg',
+  'https://upload.wikimedia.org/wikipedia/en/4/4e/Spider-Man_2_USA_poster.jpg',
+  'https://upload.wikimedia.org/wikipedia/en/3/3e/X2_poster.jpg',
+  'https://upload.wikimedia.org/wikipedia/en/3/37/Captain_America_The_First_Avenger_poster.jpg',
 ];
 
 export interface Globe3DImageGalleryProps {
@@ -21,6 +31,9 @@ export interface Globe3DImageGalleryProps {
   radius?: number;
   cardCount?: number;
   autoRotate?: boolean;
+  rotateOnScroll?: boolean;
+  grayscaleOverlay?: number;
+  fadeBrightness?: number;
   compact?: boolean;
   className?: string;
 }
@@ -28,14 +41,18 @@ export interface Globe3DImageGalleryProps {
 export function Globe3DImageGallery({
   images = DEFAULT_IMAGES,
   radius = 165,
-  cardCount = 20,
+  cardCount = 24,
   autoRotate = true,
+  rotateOnScroll = true,
+  grayscaleOverlay = 80,
+  fadeBrightness = 0.6,
   compact = false,
   className,
 }: Globe3DImageGalleryProps) {
   const prefersReduced = useReducedMotion();
   const [rotationY, setRotationY] = useState(0);
   const [rotationX, setRotationX] = useState(12);
+  const [scrollOffset, setScrollOffset] = useState({ y: 0, x: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const dragStartRef = useRef<{ x: number; y: number; rotY: number; rotX: number } | null>(null);
 
@@ -76,6 +93,30 @@ export function Globe3DImageGallery({
     return () => cancelAnimationFrame(rafId);
   }, [autoRotate, isDragging, prefersReduced]);
 
+  useEffect(() => {
+    if (!rotateOnScroll || prefersReduced) {
+      setScrollOffset({ y: 0, x: 0 });
+      return;
+    }
+
+    const handleScroll = () => {
+      const scrollY = window.scrollY || 0;
+      const maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
+      setScrollOffset({
+        y: scrollY * 0.35,
+        x: progress * 30,
+      });
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [rotateOnScroll, prefersReduced]);
+
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
     setIsDragging(true);
@@ -100,7 +141,9 @@ export function Globe3DImageGallery({
     dragStartRef.current = null;
   };
 
-  const normalizedProgress = (((rotationY % 360) + 360) % 360) / 360;
+  const totalRotY = rotationY + scrollOffset.y;
+  const totalRotX = rotationX + scrollOffset.x;
+  const normalizedProgress = (((totalRotY % 360) + 360) % 360) / 360;
   const focusIndex = Math.floor(normalizedProgress * cards.length);
 
   return (
@@ -153,7 +196,7 @@ export function Globe3DImageGallery({
         className="relative h-0 w-0"
         style={{
           transformStyle: 'preserve-3d',
-          transform: `rotateX(${rotationX}deg) rotateY(${rotationY}deg)`,
+          transform: `rotateX(${totalRotX}deg) rotateY(${totalRotY}deg)`,
           transition: isDragging ? 'none' : 'transform 0.08s linear',
         }}
       >
@@ -184,10 +227,12 @@ export function Globe3DImageGallery({
                 alt={`Gallery item ${card.index + 1}`}
                 loading="lazy"
                 draggable={false}
-                className={cn(
-                  'h-full w-full rounded-lg object-cover transition-all duration-300',
-                  isActive ? 'grayscale-0 brightness-100' : 'grayscale-[80%] brightness-60'
-                )}
+                style={{
+                  filter: isActive
+                    ? 'grayscale(0%) brightness(1)'
+                    : `grayscale(${grayscaleOverlay}%) brightness(${fadeBrightness})`,
+                }}
+                className="h-full w-full rounded-lg object-cover transition-all duration-300"
               />
             </div>
           );
@@ -195,7 +240,7 @@ export function Globe3DImageGallery({
       </div>
 
       <span className="pointer-events-none absolute bottom-3 right-3 rounded-full border border-white/10 bg-black/50 px-2.5 py-1 text-[10px] font-mono text-zinc-400 backdrop-blur-xs">
-        Drag to orbit · {cards.length} cards
+        {rotateOnScroll ? 'Scroll or drag to orbit' : 'Drag to orbit'} · {cards.length} cards
       </span>
     </div>
   );

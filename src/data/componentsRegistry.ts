@@ -1189,26 +1189,46 @@ export function ProHighlight() {
     slug: '3d-globe-image-gallery',
     name: '3D Globe Image Gallery',
     category: 'Image Gallery',
-    summary: 'Fibonacci-sphere 3D clay-card gallery with interactive pointer orbit and auto-rotation.',
+    summary: 'Fibonacci-sphere 3D clay-card gallery with scroll-linked rotation, drag orbit, and fade/grey controls.',
     description:
-      'Distributes gallery cards evenly across a 3D Fibonacci sphere with matte clay shadows, network SVG lines, and dynamic active-card color focus.',
+      'Distributes 24 Marvel poster cards across a 3D Fibonacci sphere with matte clay shadows, scroll-linked rotation, and configurable grayscale/fade overlays on background cards.',
     featured: true,
     dependencies: ['motion', 'clsx', 'tailwind-merge'],
     installCommand: 'npm install motion clsx tailwind-merge',
-    usageExample: `<Globe3DImageGallery radius={165} cardCount={20} autoRotate />`,
-    sourceCode: `export function Globe3DImageGallery({ radius = 165, cardCount = 20, autoRotate = true }) {
+    usageExample: `<Globe3DImageGallery radius={165} cardCount={24} autoRotate rotateOnScroll grayscaleOverlay={80} fadeBrightness={0.6} />`,
+    sourceCode: `export function Globe3DImageGallery({
+  radius = 165,
+  cardCount = 24,
+  autoRotate = true,
+  rotateOnScroll = true,
+  grayscaleOverlay = 80,
+  fadeBrightness = 0.6,
+}) {
   // Distributes cards on a Fibonacci sphere using phi & theta spherical coordinates
   return <div style={{ perspective: '1000px' }}>3D Globe Image Gallery</div>;
 }`,
     props: [
       { name: 'radius', type: 'number', defaultValue: '165', description: 'Sphere radius in pixels.' },
-      { name: 'cardCount', type: 'number', defaultValue: '20', description: 'Number of cards distributed on the sphere.' },
+      { name: 'cardCount', type: 'number', defaultValue: '24', description: 'Number of cards distributed on the sphere.' },
       { name: 'autoRotate', type: 'boolean', defaultValue: 'true', description: 'Continuously orbit the globe when idle.' },
+      { name: 'rotateOnScroll', type: 'boolean', defaultValue: 'true', description: 'Rotate the 3D globe smoothly as the page scrolls.' },
+      { name: 'grayscaleOverlay', type: 'number', defaultValue: '80', description: 'Grayscale percentage (0-100%) on inactive cards.' },
+      { name: 'fadeBrightness', type: 'number', defaultValue: '0.6', description: 'Brightness/fade level (0.2-1.0) on inactive cards.' },
     ],
-    defaultPlaygroundProps: { radius: 165, cardCount: 20, autoRotate: true },
+    defaultPlaygroundProps: {
+      radius: 165,
+      cardCount: 24,
+      autoRotate: true,
+      rotateOnScroll: true,
+      grayscaleOverlay: 80,
+      fadeBrightness: 0.6,
+    },
     controls: [
       { key: 'radius', label: 'Sphere Radius', type: 'number', min: 110, max: 220, step: 5 },
       { key: 'cardCount', label: 'Card Count', type: 'number', min: 10, max: 28, step: 2 },
+      { key: 'grayscaleOverlay', label: 'Grey Overlay (%)', type: 'number', min: 0, max: 100, step: 5 },
+      { key: 'fadeBrightness', label: 'Fade Brightness', type: 'number', min: 0.2, max: 1, step: 0.05 },
+      { key: 'rotateOnScroll', label: 'Rotate On Scroll', type: 'boolean' },
       { key: 'autoRotate', label: 'Auto Rotate', type: 'boolean' },
     ],
   },

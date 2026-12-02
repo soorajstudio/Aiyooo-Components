@@ -1,0 +1,144 @@
+:root {
+  --bg-dark: #0a0a0b;
+  --text-main: #f4f4f5;
+  --text-muted: #a1a1aa;
+
+  /* Clay-like variables */
+  --clay-base: #18181b;
+  --clay-highlight: rgba(255, 255, 255, 0.08);
+  --clay-shadow: rgba(0, 0, 0, 0.9);
+  --clay-inset-light: rgba(255, 255, 255, 0.04);
+  --clay-inset-dark: rgba(0, 0, 0, 0.6);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+/* Clinical SaaS Grid Overlay */
+.grid-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: linear-gradient(
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Typography */
+h1,
+h2 {
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+a:hover {
+  color: var(--text-muted);
+}
+
+/* 3D Gallery Section */
+.gallery-container {
+  position: relative;
+  height: 300vh; /* Scroll length */
+  width: 100%;
+}
+
+.scene {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1200px;
+  overflow: hidden;
+}
+
+.sphere {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+/* Clay Card Styling */
+.clay-card {
+  position: absolute;
+  width: 160px;
+  height: 220px;
+  left: -80px;
+  top: -110px;
+  background: var(--clay-base);
+  border-radius: 16px;
+  padding: 8px;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  /* Matte, chunky clay shadow */
+  box-shadow: 8px 8px 16px var(--clay-shadow),
+    -4px -4px 10px rgba(255, 255, 255, 0.02),
+    inset 3px 3px 6px var(--clay-inset-light),
+    inset -3px -3px 6px var(--clay-inset-dark);
+  transition: filter 0.4s ease;
+}
+
+.clay-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  filter: grayscale(80%) brightness(0.6);
+  transition: all 0.4s ease;
+  box-shadow: inset 0px 0px 10px rgba(0, 0, 0, 0.8);
+}
+
+.clay-card.active-card {
+  filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.1));
+}
+.clay-card.active-card img {
+  filter: grayscale(0%) brightness(1);
+}
+
+.network-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@media (max-width: 768px) {
+  .clay-card {
+    width: 120px;
+    height: 160px;
+    left: -60px;
+    top: -80px;
+  }
+}

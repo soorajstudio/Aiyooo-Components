@@ -1185,4 +1185,31 @@ export function ProHighlight() {
       { key: 'studioName', label: 'Studio Name', type: 'text' },
     ],
   },
+  {
+    slug: '3d-globe-image-gallery',
+    name: '3D Globe Image Gallery',
+    category: 'Image Gallery',
+    summary: 'Fibonacci-sphere 3D clay-card gallery with interactive pointer orbit and auto-rotation.',
+    description:
+      'Distributes gallery cards evenly across a 3D Fibonacci sphere with matte clay shadows, network SVG lines, and dynamic active-card color focus.',
+    featured: true,
+    dependencies: ['motion', 'clsx', 'tailwind-merge'],
+    installCommand: 'npm install motion clsx tailwind-merge',
+    usageExample: `<Globe3DImageGallery radius={165} cardCount={20} autoRotate />`,
+    sourceCode: `export function Globe3DImageGallery({ radius = 165, cardCount = 20, autoRotate = true }) {
+  // Distributes cards on a Fibonacci sphere using phi & theta spherical coordinates
+  return <div style={{ perspective: '1000px' }}>3D Globe Image Gallery</div>;
+}`,
+    props: [
+      { name: 'radius', type: 'number', defaultValue: '165', description: 'Sphere radius in pixels.' },
+      { name: 'cardCount', type: 'number', defaultValue: '20', description: 'Number of cards distributed on the sphere.' },
+      { name: 'autoRotate', type: 'boolean', defaultValue: 'true', description: 'Continuously orbit the globe when idle.' },
+    ],
+    defaultPlaygroundProps: { radius: 165, cardCount: 20, autoRotate: true },
+    controls: [
+      { key: 'radius', label: 'Sphere Radius', type: 'number', min: 110, max: 220, step: 5 },
+      { key: 'cardCount', label: 'Card Count', type: 'number', min: 10, max: 28, step: 2 },
+      { key: 'autoRotate', label: 'Auto Rotate', type: 'boolean' },
+    ],
+  },
 ];

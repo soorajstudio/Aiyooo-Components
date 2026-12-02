@@ -43,6 +43,7 @@ import {
   ScrollParallaxStage,
   Spatial3DWebsiteStage,
 } from '../library/ExtendedShowcase';
+import { Globe3DImageGallery } from '../library/Globe3DImageGallery';
 
 interface ComponentPreviewRendererProps {
   slug: string;
@@ -456,6 +457,20 @@ export function ComponentPreviewRenderer({
       return (
         <EditorialStudioClone
           studioName={String(propsOverride.studioName ?? 'ATELIER 26')}
+        />
+      );
+
+    case '3d-globe-image-gallery':
+      return (
+        <Globe3DImageGallery
+          radius={Number(propsOverride.radius ?? 165)}
+          cardCount={Number(propsOverride.cardCount ?? 20)}
+          autoRotate={
+            propsOverride.autoRotate !== undefined
+              ? Boolean(propsOverride.autoRotate)
+              : true
+          }
+          compact={compact}
         />
       );
 

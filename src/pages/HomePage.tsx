@@ -146,9 +146,9 @@ export function HomePage() {
               </div>
 
               <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-zinc-500 dark:text-zinc-400">
-                <span className="tabular-nums">20 Interactive Components</span>
+                <span className="tabular-nums">{COMPONENTS_REGISTRY.length} Interactive Components</span>
                 <span aria-hidden="true" className="hidden sm:inline">·</span>
-                <span>10 Curated Categories</span>
+                <span>{CATEGORY_METADATA.length} Curated Categories</span>
                 <span aria-hidden="true" className="hidden sm:inline">·</span>
                 <span>TypeScript &amp; Tailwind CSS</span>
               </div>
@@ -295,7 +295,7 @@ export function HomePage() {
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-white sm:text-3xl text-balance">
-              10 Component Categories
+              {CATEGORY_METADATA.length} Component Categories
             </h2>
             <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400 sm:text-base">
               Organized by interface role so engineers can jump straight to

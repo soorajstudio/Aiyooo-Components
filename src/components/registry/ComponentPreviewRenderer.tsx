@@ -31,6 +31,18 @@ import {
   AnimatedBorderFrame,
   ShimmerSweepBeam,
 } from '../library/SpecialEffects';
+import {
+  CurtainPageTransition,
+  EditorialStudioClone,
+  InteractiveFlipBook,
+  KineticHeroSection,
+  MagneticCursorRing,
+  MasonryLightboxGallery,
+  MinimalPortfolioGrid,
+  ProductStageShowcase,
+  ScrollParallaxStage,
+  Spatial3DWebsiteStage,
+} from '../library/ExtendedShowcase';
 
 interface ComponentPreviewRendererProps {
   slug: string;
@@ -401,6 +413,51 @@ export function ComponentPreviewRenderer({
         />
       );
     }
+
+    case 'magnetic-cursor-ring':
+      return (
+        <MagneticCursorRing
+          ringColor={String(propsOverride.ringColor ?? '#8b5cf6')}
+          label={String(propsOverride.label ?? 'Hover targets inside')}
+        />
+      );
+
+    case 'kinetic-hero-section':
+      return (
+        <KineticHeroSection
+          badge={String(propsOverride.badge ?? 'New Release · v2.4')}
+          headline={String(propsOverride.headline ?? 'Interfaces that move with intent.')}
+          ctaLabel={String(propsOverride.ctaLabel ?? 'Get Started')}
+        />
+      );
+
+    case 'curtain-page-transition':
+      return <CurtainPageTransition />;
+
+    case 'masonry-lightbox-gallery':
+      return <MasonryLightboxGallery />;
+
+    case 'product-stage-showcase':
+      return <ProductStageShowcase />;
+
+    case 'interactive-flip-book':
+      return <InteractiveFlipBook />;
+
+    case 'scroll-parallax-stage':
+      return <ScrollParallaxStage depth={Number(propsOverride.depth ?? 18)} />;
+
+    case 'spatial-3d-website-stage':
+      return <Spatial3DWebsiteStage />;
+
+    case 'minimal-portfolio-grid':
+      return <MinimalPortfolioGrid />;
+
+    case 'editorial-studio-clone':
+      return (
+        <EditorialStudioClone
+          studioName={String(propsOverride.studioName ?? 'ATELIER 26')}
+        />
+      );
 
     default:
       return null;

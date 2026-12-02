@@ -1,20 +1,28 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useSearchParams } from 'react-router-dom';
 import {
+  ArrowLeftRight,
   Bookmark,
   BookOpen,
   Box,
+  Briefcase,
   ChevronDown,
   Compass,
+  Copy,
   FileCode2,
+  Frame,
   Github,
+  Globe,
   Grid2x2,
+  Image,
   Layers,
   LayoutGrid,
   Loader2,
   Menu,
+  MousePointer,
   MousePointerClick,
   PanelLeft,
+  Presentation,
   Search,
   Sparkles,
   SquareMousePointer,
@@ -42,6 +50,26 @@ function CategoryIcon({ category }: { category: ComponentCategory }) {
       return <Grid2x2 className={cls} />;
     case 'Text Animations':
       return <Type className={cls} />;
+    case 'Cursor':
+      return <MousePointer className={cls} />;
+    case 'Hero Section':
+      return <Frame className={cls} />;
+    case 'Transitions':
+      return <ArrowLeftRight className={cls} />;
+    case 'Image Gallery':
+      return <Image className={cls} />;
+    case 'Showcase':
+      return <Presentation className={cls} />;
+    case 'Book':
+      return <BookOpen className={cls} />;
+    case 'Parallax':
+      return <Layers className={cls} />;
+    case '3D Website':
+      return <Globe className={cls} />;
+    case 'Portfolio':
+      return <Briefcase className={cls} />;
+    case 'Website Clones':
+      return <Copy className={cls} />;
     case 'Navigation':
       return <Compass className={cls} />;
     case 'Loaders':

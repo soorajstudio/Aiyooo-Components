@@ -8,7 +8,17 @@ export type ComponentCategory =
   | 'Interactive Effects'
   | '3D Components'
   | 'Layouts'
-  | 'Special Effects';
+  | 'Special Effects'
+  | 'Cursor'
+  | 'Hero Section'
+  | 'Transitions'
+  | 'Image Gallery'
+  | 'Showcase'
+  | 'Book'
+  | 'Parallax'
+  | '3D Website'
+  | 'Portfolio'
+  | 'Website Clones';
 
 export interface ComponentPropSpec {
   name: string;

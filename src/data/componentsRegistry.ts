@@ -51,6 +51,56 @@ export const CATEGORY_METADATA: CategoryMeta[] = [
     slug: 'special-effects',
     description: 'Conic border sweeps and subtle shimmer beams for key focus zones.',
   },
+  {
+    id: 'Cursor',
+    slug: 'cursor',
+    description: 'Magnetic cursor rings, pointer trails, and custom hover reticles.',
+  },
+  {
+    id: 'Hero Section',
+    slug: 'hero-section',
+    description: 'High-impact above-the-fold hero stages with kinetic typography and ambient glow.',
+  },
+  {
+    id: 'Transitions',
+    slug: 'transitions',
+    description: 'Smooth scene wipes, curtain reveals, and route-level motion choreography.',
+  },
+  {
+    id: 'Image Gallery',
+    slug: 'image-gallery',
+    description: 'Masonry grids, interactive lightboxes, and fluid media showcases.',
+  },
+  {
+    id: 'Showcase',
+    slug: 'showcase',
+    description: 'Tabbed product stages and split editorial feature demonstrations.',
+  },
+  {
+    id: 'Book',
+    slug: 'book',
+    description: '3D page-turning monographs, interactive spreads, and editorial readers.',
+  },
+  {
+    id: 'Parallax',
+    slug: 'parallax',
+    description: 'Multi-layer depth stages driven by scroll progress and pointer motion.',
+  },
+  {
+    id: '3D Website',
+    slug: '3d-website',
+    description: 'Perspective-mapped full-viewport stages and interactive spatial web frames.',
+  },
+  {
+    id: 'Portfolio',
+    slug: 'portfolio',
+    description: 'Minimal case-study indexes, project rows, and creative director layouts.',
+  },
+  {
+    id: 'Website Clones',
+    slug: 'website-clones',
+    description: 'Studio-grade editorial landing recreations and award-inspired templates.',
+  },
 ];
 
 export const COMPONENTS_REGISTRY: ComponentEntry[] = [
@@ -659,7 +709,7 @@ export function FloatingDockNav({ items }: { items: Array<{ id: string; label: s
   {
     slug: 'cursor-glow-trail',
     name: 'Cursor Glow Trail',
-    category: 'Interactive Effects',
+    category: 'Cursor',
     summary: 'Ambient interactive container that tracks pointer position with a soft halo.',
     description:
       'Enhances dense developer panels or interactive canvases by illuminating hovered areas subtly.',
@@ -761,7 +811,7 @@ export function FloatingDockNav({ items }: { items: Array<{ id: string; label: s
   {
     slug: 'parallax-depth-layer',
     name: 'Parallax Depth Layer',
-    category: '3D Components',
+    category: 'Parallax',
     summary: 'Pointer-driven planar parallax container for layered visual compositions.',
     description:
       'Shifts inner content smoothly opposite or parallel to pointer movement based on configurable depth.',
@@ -822,7 +872,7 @@ export function FloatingDockNav({ items }: { items: Array<{ id: string; label: s
   {
     slug: 'split-showcase-panel',
     name: 'Split Showcase Panel',
-    category: 'Layouts',
+    category: 'Showcase',
     summary: 'Two-column editorial split panel pairing narrative copy with live media.',
     description:
       'Stretches both columns evenly on desktop and collapses cleanly to a vertical stack on mobile viewports.',
@@ -926,5 +976,213 @@ export function ProHighlight() {
     ],
     defaultPlaygroundProps: { label: 'Subtle GPU-composited shimmer beam across surface' },
     controls: [{ key: 'label', label: 'Label Text', type: 'text' }],
+  },
+  {
+    slug: 'magnetic-cursor-ring',
+    name: 'Magnetic Cursor Ring',
+    category: 'Cursor',
+    summary: 'Spring-tracked cursor ring that expands when hovering interactive targets.',
+    description:
+      'Tracks pointer movement inside a stage and morphs its diameter and ring focus over interactive buttons.',
+    featured: false,
+    dependencies: ['motion', 'clsx', 'tailwind-merge'],
+    installCommand: 'npm install motion clsx tailwind-merge',
+    usageExample: `<MagneticCursorRing ringColor="#8b5cf6" label="Hover targets inside" />`,
+    sourceCode: `export function MagneticCursorRing({ ringColor = '#8b5cf6', label = 'Hover targets inside' }: { ringColor?: string; label?: string }) {
+  return <div className="relative rounded-xl border p-5">{label}</div>;
+}`,
+    props: [
+      { name: 'ringColor', type: 'string', defaultValue: "'#8b5cf6'", description: 'CSS color of the cursor ring.' },
+      { name: 'label', type: 'string', defaultValue: "'Hover targets inside'", description: 'Prompt text shown in the stage.' },
+    ],
+    defaultPlaygroundProps: { ringColor: '#8b5cf6', label: 'Hover targets inside' },
+    controls: [
+      { key: 'label', label: 'Stage Label', type: 'text' },
+      { key: 'ringColor', label: 'Ring Color', type: 'text' },
+    ],
+  },
+  {
+    slug: 'kinetic-hero-section',
+    name: 'Kinetic Hero Section',
+    category: 'Hero Section',
+    summary: 'Above-the-fold hero stage with ambient radial glow, pill badge, and spring CTA.',
+    description:
+      'Combines staggered motion typography, a subtle top radial aura, and an action trigger for landing pages.',
+    featured: true,
+    dependencies: ['motion', 'lucide-react', 'clsx', 'tailwind-merge'],
+    installCommand: 'npm install motion lucide-react clsx tailwind-merge',
+    usageExample: `<KineticHeroSection badge="New Release · v2.4" headline="Interfaces that move with intent." ctaLabel="Get Started" />`,
+    sourceCode: `export function KineticHeroSection({ badge, headline, ctaLabel }: { badge?: string; headline?: string; ctaLabel?: string }) {
+  return <section className="rounded-2xl border p-6 text-center">{headline}</section>;
+}`,
+    props: [
+      { name: 'badge', type: 'string', defaultValue: "'New Release · v2.4'", description: 'Top announcement pill.' },
+      { name: 'headline', type: 'string', defaultValue: "'Interfaces that move with intent.'", description: 'Hero display heading.' },
+      { name: 'ctaLabel', type: 'string', defaultValue: "'Get Started'", description: 'Primary button label.' },
+    ],
+    defaultPlaygroundProps: {
+      badge: 'New Release · v2.4',
+      headline: 'Interfaces that move with intent.',
+      ctaLabel: 'Get Started',
+    },
+    controls: [
+      { key: 'badge', label: 'Badge Text', type: 'text' },
+      { key: 'headline', label: 'Headline', type: 'text' },
+      { key: 'ctaLabel', label: 'CTA Label', type: 'text' },
+    ],
+  },
+  {
+    slug: 'curtain-page-transition',
+    name: 'Curtain Page Transition',
+    category: 'Transitions',
+    summary: 'Animated scene switcher with smooth vertical wipe transitions.',
+    description:
+      'Uses AnimatePresence with custom cubic-bezier easing to transition cleanly between view states.',
+    featured: false,
+    dependencies: ['motion', 'clsx', 'tailwind-merge'],
+    installCommand: 'npm install motion clsx tailwind-merge',
+    usageExample: `<CurtainPageTransition />`,
+    sourceCode: `export function CurtainPageTransition() {
+  return <div className="rounded-xl border p-4">Animated scene transition</div>;
+}`,
+    props: [
+      { name: 'accent', type: 'string', defaultValue: "'bg-violet-600'", description: 'Tailwind accent bar class.' },
+    ],
+    defaultPlaygroundProps: {},
+    controls: [],
+  },
+  {
+    slug: 'masonry-lightbox-gallery',
+    name: 'Masonry Lightbox Gallery',
+    category: 'Image Gallery',
+    summary: 'Asymmetric visual gallery grid with an inline animated lightbox preview.',
+    description:
+      'Displays staggered aspect tiles that expand into a blurred backdrop lightbox when clicked.',
+    featured: false,
+    dependencies: ['motion', 'lucide-react', 'clsx', 'tailwind-merge'],
+    installCommand: 'npm install motion lucide-react clsx tailwind-merge',
+    usageExample: `<MasonryLightboxGallery />`,
+    sourceCode: `export function MasonryLightboxGallery() {
+  return <div className="grid grid-cols-2 gap-2.5">Gallery tiles</div>;
+}`,
+    props: [],
+    defaultPlaygroundProps: {},
+    controls: [],
+  },
+  {
+    slug: 'product-stage-showcase',
+    name: 'Product Stage Showcase',
+    category: 'Showcase',
+    summary: 'Tabbed feature showcase highlighting design, motion, and code metrics.',
+    description:
+      'Interactive segmented showcase panel ideal for SaaS product tours and feature highlights.',
+    featured: false,
+    dependencies: ['clsx', 'tailwind-merge'],
+    installCommand: 'npm install clsx tailwind-merge',
+    usageExample: `<ProductStageShowcase />`,
+    sourceCode: `export function ProductStageShowcase() {
+  return <div className="rounded-xl border p-4">Product Stage Showcase</div>;
+}`,
+    props: [],
+    defaultPlaygroundProps: {},
+    controls: [],
+  },
+  {
+    slug: 'interactive-flip-book',
+    name: 'Interactive Flip Book',
+    category: 'Book',
+    summary: '3D page-turning monograph reader with chapter navigation and page counter.',
+    description:
+      'Simulates editorial page turns using rotateY perspective transitions and keyboard-friendly controls.',
+    featured: false,
+    dependencies: ['motion', 'lucide-react', 'clsx', 'tailwind-merge'],
+    installCommand: 'npm install motion lucide-react clsx tailwind-merge',
+    usageExample: `<InteractiveFlipBook />`,
+    sourceCode: `export function InteractiveFlipBook() {
+  return <div className="rounded-xl border p-4">Interactive Flip Book</div>;
+}`,
+    props: [],
+    defaultPlaygroundProps: {},
+    controls: [],
+  },
+  {
+    slug: 'scroll-parallax-stage',
+    name: 'Scroll Parallax Stage',
+    category: 'Parallax',
+    summary: 'Multi-layer parallax horizon with scrubbable depth offset.',
+    description:
+      'Demonstrates differential translation across background glow and foreground typography layers.',
+    featured: false,
+    dependencies: ['lucide-react', 'clsx', 'tailwind-merge'],
+    installCommand: 'npm install lucide-react clsx tailwind-merge',
+    usageExample: `<ScrollParallaxStage depth={18} />`,
+    sourceCode: `export function ScrollParallaxStage({ depth = 18 }: { depth?: number }) {
+  return <div className="rounded-xl border p-4">Parallax depth: {depth}</div>;
+}`,
+    props: [
+      { name: 'depth', type: 'number', defaultValue: '18', description: 'Parallax translation multiplier in px.' },
+    ],
+    defaultPlaygroundProps: { depth: 18 },
+    controls: [
+      { key: 'depth', label: 'Depth (px)', type: 'number', min: 4, max: 40, step: 2 },
+    ],
+  },
+  {
+    slug: 'spatial-3d-website-stage',
+    name: 'Spatial 3D Website Stage',
+    category: '3D Website',
+    summary: 'Perspective-mapped browser viewport that tilts in 3D space with pointer movement.',
+    description:
+      'Creates a tactile 3D website preview frame with layered Z-depth cards and subtle shadow elevation.',
+    featured: true,
+    dependencies: ['motion', 'clsx', 'tailwind-merge'],
+    installCommand: 'npm install motion clsx tailwind-merge',
+    usageExample: `<Spatial3DWebsiteStage />`,
+    sourceCode: `export function Spatial3DWebsiteStage() {
+  return <div style={{ perspective: '900px' }}>3D Website Stage</div>;
+}`,
+    props: [],
+    defaultPlaygroundProps: {},
+    controls: [],
+  },
+  {
+    slug: 'minimal-portfolio-grid',
+    name: 'Minimal Portfolio Grid',
+    category: 'Portfolio',
+    summary: 'Clean editorial project index with role metadata, year, and hover arrow motion.',
+    description:
+      'Structured case-study list built for design engineers, studios, and personal portfolios.',
+    featured: false,
+    dependencies: ['lucide-react', 'clsx', 'tailwind-merge'],
+    installCommand: 'npm install lucide-react clsx tailwind-merge',
+    usageExample: `<MinimalPortfolioGrid />`,
+    sourceCode: `export function MinimalPortfolioGrid() {
+  return <div className="divide-y rounded-xl border">Portfolio items</div>;
+}`,
+    props: [],
+    defaultPlaygroundProps: {},
+    controls: [],
+  },
+  {
+    slug: 'editorial-studio-clone',
+    name: 'Editorial Studio Clone',
+    category: 'Website Clones',
+    summary: 'Award-inspired studio landing block with tracked masthead and archive link.',
+    description:
+      'Recreates a minimalist European design agency header and manifesto layout ready for customization.',
+    featured: false,
+    dependencies: ['lucide-react', 'clsx', 'tailwind-merge'],
+    installCommand: 'npm install lucide-react clsx tailwind-merge',
+    usageExample: `<EditorialStudioClone studioName="ATELIER 26" />`,
+    sourceCode: `export function EditorialStudioClone({ studioName = 'ATELIER 26' }: { studioName?: string }) {
+  return <div className="rounded-xl border p-5">{studioName}</div>;
+}`,
+    props: [
+      { name: 'studioName', type: 'string', defaultValue: "'ATELIER 26'", description: 'Masthead studio title.' },
+    ],
+    defaultPlaygroundProps: { studioName: 'ATELIER 26' },
+    controls: [
+      { key: 'studioName', label: 'Studio Name', type: 'text' },
+    ],
   },
 ];

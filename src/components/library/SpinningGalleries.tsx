@@ -78,77 +78,96 @@ export function OrbitalCarouselGallery({
   });
 
   const current = ORBIT_SLIDES[activeIndex];
-  const orbitSize = compact ? 156 : 228;
-  const nodeSize = compact ? 52 : 76;
+  const orbitSize = compact ? 170 : 250;
+  const activeSize = compact ? 88 : 132;
+  const dotSize = compact ? 12 : 16;
+  const orbitRadius = orbitSize / 2;
 
   return (
     <div
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       className={cn(
-        'flex w-full items-center justify-center gap-6 px-2',
-        compact ? 'flex-col py-2' : 'flex-col md:flex-row md:justify-between md:px-6',
+        'flex w-full items-center gap-4',
+        compact ? 'justify-center py-1' : 'justify-between pr-4 sm:pr-8',
         className
       )}
     >
-      {/* Orbital Ring */}
+      {/* Half-circle clipped orbital stage */}
       <div
-        style={{ width: orbitSize, height: orbitSize }}
-        className="relative shrink-0 flex items-center justify-center"
+        style={{
+          width: orbitRadius + activeSize / 2 + 12,
+          height: orbitSize + 36,
+        }}
+        className="relative shrink-0 overflow-hidden flex items-center"
       >
-        {/* Dashed orbit track */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-3 rounded-full border border-dashed border-zinc-400/35 dark:border-zinc-700"
-        />
-
-        {/* Rotating ring */}
+        {/* Circle centered on the left edge so only the right half is visible */}
         <div
           style={{
             width: orbitSize,
             height: orbitSize,
-            transform: `rotate(${angle}deg)`,
-            transition: prefersReduced ? 'none' : `transform ${speed}ms cubic-bezier(0.22, 1, 0.36, 1)`,
+            marginLeft: -orbitRadius,
           }}
-          className="relative"
+          className="relative shrink-0 flex items-center justify-center"
         >
-          {ORBIT_SLIDES.map((slide, i) => {
-            const deg = (360 / count) * i;
-            const isActive = i === activeIndex;
-            const radius = orbitSize / 2 - nodeSize / 2;
-            return (
-              <button
-                key={slide.title}
-                type="button"
-                onClick={() => goToSlide(i)}
-                aria-label={`Select ${slide.title}`}
-                style={{
-                  width: nodeSize,
-                  height: nodeSize,
-                  left: '50%',
-                  top: '50%',
-                  marginLeft: -nodeSize / 2,
-                  marginTop: -nodeSize / 2,
-                  transform: `rotate(${deg}deg) translate(${radius}px) rotate(${-deg - angle}deg)`,
-                  transition: prefersReduced
-                    ? 'none'
-                    : `transform ${speed}ms cubic-bezier(0.22, 1, 0.36, 1)`,
-                }}
-                className={cn(
-                  'absolute overflow-hidden rounded-full border-2 shadow-md transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500',
-                  isActive
-                    ? 'border-violet-500 shadow-[0_0_20px_rgba(139,92,246,0.45)] scale-110 z-10'
-                    : 'border-zinc-300 dark:border-zinc-700 opacity-75 hover:opacity-100'
-                )}
-              >
-                <img
-                  src={slide.image}
-                  alt={slide.title}
-                  className="h-full w-full object-cover"
-                />
-              </button>
-            );
-          })}
+          {/* Dashed orbit track */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 rounded-full border border-dashed border-zinc-400/40 dark:border-zinc-700"
+          />
+
+          {/* Rotating ring */}
+          <div
+            style={{
+              width: orbitSize,
+              height: orbitSize,
+              transform: `rotate(${angle}deg)`,
+              transition: prefersReduced
+                ? 'none'
+                : `transform ${speed}ms cubic-bezier(0.22, 1, 0.36, 1)`,
+            }}
+            className="relative"
+          >
+            {ORBIT_SLIDES.map((slide, i) => {
+              const deg = (360 / count) * i;
+              const isActive = i === activeIndex;
+              const size = isActive ? activeSize : dotSize;
+              return (
+                <button
+                  key={slide.title}
+                  type="button"
+                  onClick={() => goToSlide(i)}
+                  aria-label={`Select ${slide.title}`}
+                  style={{
+                    width: size,
+                    height: size,
+                    left: '50%',
+                    top: '50%',
+                    marginLeft: -size / 2,
+                    marginTop: -size / 2,
+                    transform: `rotate(${deg}deg) translate(${orbitRadius}px) rotate(${-deg - angle}deg)`,
+                    transition: prefersReduced
+                      ? 'none'
+                      : `transform ${speed}ms cubic-bezier(0.22, 1, 0.36, 1), width 350ms ease, height 350ms ease, margin 350ms ease`,
+                  }}
+                  className={cn(
+                    'absolute overflow-hidden rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500',
+                    isActive
+                      ? 'z-20 border-2 border-violet-500 shadow-[0_0_24px_rgba(139,92,246,0.45)]'
+                      : 'z-10 border border-zinc-400/60 dark:border-zinc-500 bg-zinc-300 dark:bg-zinc-600 hover:bg-violet-500 dark:hover:bg-violet-400'
+                  )}
+                >
+                  {isActive && (
+                    <img
+                      src={slide.image}
+                      alt={slide.title}
+                      className="h-full w-full object-cover"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
